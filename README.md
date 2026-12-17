@@ -10,6 +10,50 @@ An intelligent career guidance chatbot powered by Python Flask that analyzes use
 ![WhatsApp Image 2025-08-03 at 23 15 47_68666e01](https://github.com/user-attachments/assets/418dc895-3247-4308-9c47-6e3d3d329294)
 ![WhatsApp Image 2025-08-03 at 23 16 09_b9e93673](https://github.com/user-attachments/assets/26c3723e-a035-4187-9379-6528bb1e1363)
 
+<!-- ARCH-OVERVIEW:START -->
+## 🏗️ Architecture at a Glance
+
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    U["Student"] --> UI["Chat UI<br/>index.html · main.js · style.css"]
+    UI -->|POST /chat| APP["Flask app"]
+    APP --> PRE["Pre-process message<br/>lower-case · clean"]
+    PRE --> INT["Intent detection<br/>keyword lists"]
+    PRE --> INTR["Interest extraction<br/>career keywords"]
+    INT & INTR --> DBK[("Career database<br/>careers · skills · roadmaps")]
+    DBK --> RESP["Career suggestions + step-by-step roadmap"]
+    RESP --> UI
+    UI -->|GET /roadmap/career| APP
+```
+
+### Basic workflow
+
+1. The student types what they enjoy, for example "I like coding and data".
+2. The bot cleans the message and matches keywords to **interests** (career categories) and **intents** (suggestions, roadmap, help).
+3. It suggests matching careers from its built-in database, with required skills and salary ranges.
+4. Asking for a career's roadmap returns step-by-step stages with durations.
+5. The conversation history is kept so the student can scroll back.
+
+### Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Extras | matplotlib, graphviz (listed in requirements for roadmap charts) |
+
+### Algorithms
+
+| Technique | Purpose |
+|---|---|
+| **Keyword-based intent detection** | Works out what the user is asking for |
+| **Keyword interest matching** | Maps the message to career categories |
+| **Rule-based response templates** | Formats suggestions and roadmaps |
+
+No machine-learning model is used.
+<!-- ARCH-OVERVIEW:END -->
 
 ## ✨ Features
 
